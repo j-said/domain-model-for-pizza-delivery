@@ -1,5 +1,5 @@
 # `tests/` Directory Structure
-
+```
 tests/
 ├── conftest.py                   # Global settings and fixtures (Stores, PizzaType)
 ├── test_data.py                  # Data for parameterized tests (pizza recipes)
@@ -7,7 +7,7 @@ tests/
 ├── test_pizza_stores.py          # Factory tests (Stores): recipe verification per city
 ├── test_storage.py               # Data persistence tests (file system mocking)
 └── test_interactions_in_main.py  # Integration/UI tests (CLI inputs)
-
+```
 ## Detailed Module Description
 
 ### 1. `test_pizza_processing.py`
