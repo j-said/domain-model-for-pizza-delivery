@@ -1,0 +1,133 @@
+from pizza_related.ingredients import PizzaType, DoughType, SauceType, ToppingType
+
+PIZZA_RECIPE_DATA = [
+    # ========== LVIV STORE
+    (
+        "lviv_store",
+        PizzaType.CHEESE,
+        "Lviv Style 'Four Cheeses'",
+        DoughType.THICK,
+        SauceType.CREAMY_GARLIC,
+        [
+            ToppingType.MOZZARELLA,
+            ToppingType.PARMESAN,
+            ToppingType.DORBLU,
+            ToppingType.CHEDDAR,
+        ],
+    ),
+    (
+        "lviv_store",
+        PizzaType.PEPPERONI,
+        "Lviv Pepperoni & Mushroom",
+        DoughType.THICK,
+        SauceType.MARINARA,
+        [ToppingType.MOZZARELLA, ToppingType.PEPPERONI, ToppingType.MUSHROOMS],
+    ),
+    (
+        "lviv_store",
+        PizzaType.VEGGIE,
+        "Lviv 'Forest' Veggie",
+        DoughType.THICK,
+        SauceType.PESTO,
+        [
+            ToppingType.MOZZARELLA,
+            ToppingType.MUSHROOMS,
+            ToppingType.OLIVES,
+            ToppingType.TOMATOES,
+        ],
+    ),
+    (
+        "lviv_store",
+        PizzaType.CLAM,
+        "Lviv Creamy Seafood",
+        DoughType.THICK,
+        SauceType.ALFREDO,
+        [ToppingType.MOZZARELLA, ToppingType.CLAMS, ToppingType.PARMESAN],
+    ),
+    # ================ KYIV STORE
+    (
+        "kyiv_store",
+        PizzaType.CHEESE,
+        "Kyiv Classic Cheese",
+        DoughType.THIN,
+        SauceType.MARINARA,
+        [ToppingType.MOZZARELLA, ToppingType.FETA],
+    ),
+    (
+        "kyiv_store",
+        PizzaType.PEPPERONI,
+        "Kyiv Traditional Pepperoni",
+        DoughType.THIN,
+        SauceType.MARINARA,
+        [ToppingType.MOZZARELLA, ToppingType.PEPPERONI, ToppingType.BASIL],
+    ),
+    (
+        "kyiv_store",
+        PizzaType.VEGGIE,
+        "Kyiv Fitness Veggie",
+        DoughType.THIN,
+        SauceType.PESTO,
+        [
+            ToppingType.MOZZARELLA,
+            ToppingType.PEPPERS,
+            ToppingType.SPINACH,
+            ToppingType.ONION,
+        ],
+    ),
+    (
+        "kyiv_store",
+        PizzaType.CLAM,
+        "Kyiv Mediterranean Clam",
+        DoughType.THIN,
+        SauceType.CREAMY_GARLIC,
+        [ToppingType.MOZZARELLA, ToppingType.CLAMS, ToppingType.SHRIMP],
+    ),
+    # ========== DNIPRO STORE
+    (
+        "dnipro_store",
+        PizzaType.CHEESE,
+        "Dnipro 'Cheese Bomb'",
+        DoughType.STUFFED,
+        SauceType.BBQ,
+        [ToppingType.MOZZARELLA, ToppingType.CHEDDAR, ToppingType.BACON],
+    ),
+    (
+        "dnipro_store",
+        PizzaType.PEPPERONI,
+        "Dnipro Spicy Pepperoni",
+        DoughType.CORNMEAL,
+        SauceType.SPICY,
+        [
+            ToppingType.MOZZARELLA,
+            ToppingType.PEPPERONI,
+            ToppingType.SAUSAGE,
+            ToppingType.ONION,
+        ],
+    ),
+    (
+        "dnipro_store",
+        PizzaType.VEGGIE,
+        "Dnipro Hearty Veggie",
+        DoughType.THICK,
+        SauceType.MARINARA,
+        [
+            ToppingType.MOZZARELLA,
+            ToppingType.CORN,
+            ToppingType.PEPPERS,
+            ToppingType.PINEAPPLE,
+        ],
+    ),
+    (
+        "dnipro_store",
+        PizzaType.CLAM,
+        "Dnipro Port Style",
+        DoughType.THICK,
+        SauceType.SPICY,
+        [
+            ToppingType.MOZZARELLA,
+            ToppingType.CLAMS,
+            ToppingType.CALAMARI,
+            ToppingType.PEPPERS,
+        ],
+    ),
+]
