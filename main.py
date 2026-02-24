@@ -7,6 +7,16 @@ from pizza_related.pizza_stores import (
     PizzaStore,
 )
 from storage import YamlStorage
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    handlers=[
+        logging.FileHandler("pizza_app.log"),  # logs into file
+        logging.StreamHandler(),  # logs into console
+    ],
+)
 
 
 def get_store_choice() -> PizzaStore:
@@ -116,7 +126,9 @@ def main():
                         if 0 <= idx < len(history):
                             removed = history.pop(idx)
                             storage.override_orders(history)
-                            print(f"Deleted: {removed['pizza_details']['name']}'s order")
+                            print(
+                                f"Deleted: {removed['pizza_details']['name']}'s order"
+                            )
                         else:
                             print("Invalid number.")
                     except ValueError:

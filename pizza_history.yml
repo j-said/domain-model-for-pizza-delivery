@@ -1,1 +1,46 @@
-[]
+- city: LvivPizzaStore
+  client: ivan
+  pizza_details:
+    dough: Thick Crust (Traditional)
+    name: Lviv Style 'Four Cheeses'
+    sauce: Creamy Garlic Sauce
+    toppings:
+    - Mozzarella Cheese
+    - Parmesan Cheese
+    - Blue Cheese (Dorblu)
+    - Cheddar Cheese
+  time: '2026-02-24 17:37:26'
+- city: LvivPizzaStore
+  client: ivan
+  pizza_details:
+    dough: Thick Crust (Traditional)
+    name: Lviv Pepperoni & Mushroom
+    sauce: Marinara Sauce
+    toppings:
+    - Mozzarella Cheese
+    - Sliced Pepperoni
+    - Fresh Mushrooms
+  time: '2026-02-24 17:37:29'
+- city: LvivPizzaStore
+  client: ivan
+  pizza_details:
+    dough: Thick Crust (Traditional)
+    name: Lviv 'Forest' Veggie
+    sauce: Pesto Sauce
+    toppings:
+    - Mozzarella Cheese
+    - Fresh Mushrooms
+    - Black Olives
+    - Cherry Tomatoes
+  time: '2026-02-24 17:37:30'
+- city: LvivPizzaStore
+  client: ivan
+  pizza_details:
+    dough: Thick Crust (Traditional)
+    name: Lviv Creamy Seafood
+    sauce: Alfredo Sauce
+    toppings:
+    - Mozzarella Cheese
+    - Fresh Clams
+    - Parmesan Cheese
+  time: '2026-02-24 17:37:31'

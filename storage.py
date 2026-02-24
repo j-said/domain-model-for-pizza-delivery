@@ -1,8 +1,10 @@
 import yaml
 import os
-
+import logging
 from abc import ABC, abstractmethod
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 
 class Storage(ABC):
@@ -23,6 +25,7 @@ class Storage(ABC):
 class YamlStorage(Storage):
     def __init__(self, filename: str = "orders.yaml"):
         self.filename = filename
+        logger.debug(f"Storage ініціалізовано з файлом: {filename}")
 
     def save_order(self, order_data: dict[str, Any]):
         """Appends a new order to the YAML file."""
@@ -30,22 +33,29 @@ class YamlStorage(Storage):
         current_orders = self.load_orders()
         current_orders.append(order_data)
 
-        with open(self.filename, "w", encoding="utf-8") as file:
-            yaml.dump(current_orders, file, default_flow_style=False)
-        print(f"[Storage] Order saved to {self.filename}")
+        try:
+            with open(self.filename, "w", encoding="utf-8") as file:
+                yaml.dump(current_orders, file, default_flow_style=False)
+            logger.info(f"Замовлення успішно збережено у {self.filename}")
+        except Exception as e:
+            logger.exception(f"Критична помилка при збереженні у {self.filename}")
 
     def load_orders(self) -> list[dict[str, Any]]:
         """Loads all orders from the YAML file."""
 
         if not os.path.exists(self.filename):
+            logger.warning(
+                f"Файл {self.filename} не знайдено. Повертаємо порожній список."
+            )
             return []
 
         with open(self.filename, "r", encoding="utf-8") as file:
             try:
                 data = yaml.safe_load(file)
+                logger.debug("Дані успішно завантажені з YAML")
                 return data if data else []
-            except yaml.YAMLError as exc:
-                print(f"[Error] Failed to read YAML: {exc}")
+            except yaml.YAMLError:
+                logger.error(f"Помилка формату YAML у файлі {self.filename}")
                 return []
 
     def override_orders(self, orders: list[dict[str, Any]]):
@@ -53,4 +63,4 @@ class YamlStorage(Storage):
 
         with open(self.filename, "w", encoding="utf-8") as file:
             yaml.dump(orders, file, default_flow_style=False)
-        print(f"[Storage] History updated in {self.filename}")
+        logger.info(f"Історію оновлено (записано {len(orders)} записів)")
